@@ -1,0 +1,30 @@
+<form class="auth-form" [formGroup]="form" (ngSubmit)="onSubmit()" novalidate>
+  <h1>Sign up</h1>
+  <p class="auth-form__subtitle">Your details</p>
+
+  <div class="form-field">
+    <label for="fullName">Full name</label>
+    <input id="fullName" type="text" formControlName="fullName" autocomplete="name" />
+    <small class="form-error"  *ngIf="showError('fullName')">Full name is required.</small>
+  </div>
+
+  <div class="form-field">
+    <label for="email">Email address</label>
+    <input id="email" type="email" formControlName="email" autocomplete="email" />
+    <small class="form-error" *ngIf="showError('email')">
+      {{ form.controls.email.hasError('required') ? 'Email is required.' : 'Enter a valid email address.' }}
+    </small>
+  </div>
+
+  <div class="form-field">
+    <label for="phone">Phone number</label>
+    <input id="phone" type="tel" formControlName="phone" autocomplete="tel" />
+    <small class="form-error" *ngIf="showError('phone')">
+      {{ form.controls.phone.hasError('required') ? 'Phone number is required.' : 'Enter a valid phone number.' }}
+    </small>
+  </div>
+
+  <div class="form-actions">
+    <button type="submit" class="btn btn-primary">Next</button>
+  </div>
+</form>

@@ -1,0 +1,8 @@
+<div class="auth-form" *ngIf="user() as user">
+  <h1>Hello, {{ user.fullName }}!</h1>
+  <div class="form-actions">
+    <button type="button" class="btn btn-secondary" (click)="logout()" [disabled]="loggingOut">
+      {{ loggingOut ? 'Logging out…' : 'Log out' }}
+    </button>
+  </div>
+</div>

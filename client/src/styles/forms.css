@@ -1,0 +1,155 @@
+
+
+:root {
+  --form-primary: #2d43d3;
+  --form-primary-hover: #3d52dc;
+  --form-error: #c62828;
+  --form-border: #c4c4c4;
+  --form-text: #1f1f1f;
+  --form-muted: #666;
+  --form-bg: #ffffff;
+  --form-page-bg: #f4f6f9;
+  --form-radius: 8px;
+}
+
+body {
+  margin: 0;
+ /* background: var(--form-page-bg);*/
+  color: var(--form-text);
+  font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+}
+
+.auth-form {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.auth-form h1 {
+  margin: 0;
+  font-size: 1.6rem;
+}
+
+.auth-form__subtitle {
+  margin: -8px 0 4px;
+  color: var(--form-muted);
+}
+
+.form-field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  /* Anchor for the absolutely positioned error; bottom padding reserves its space. */
+  position: relative;
+  padding-bottom: 18px;
+}
+
+.form-field label {
+  font-weight: 600;
+  font-size: 0.95rem;
+}
+
+.form-field input {
+  box-sizing: border-box;
+  width: 100%;
+  padding: 10px 12px;
+  border: 1px solid var(--form-border);
+  border-radius: var(--form-radius);
+  font-size: 1rem;
+  font-family: inherit;
+  transition: border-color 0.15s, box-shadow 0.15s;
+}
+
+.form-field input:focus {
+  outline: none;
+  border-color: var(--form-primary);
+  box-shadow: 0 0 0 3px rgba(21, 101, 192, 0.15);
+}
+
+.form-field input.ng-invalid.ng-touched {
+  border-color: var(--form-error);
+}
+
+.form-error {
+  color: var(--form-error);
+  font-size: 0.85rem;
+  line-height: 18px;
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.form-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  /* Pushes the buttons to the bottom of the form's container. */
+  margin-top: auto;
+}
+
+.btn {
+  padding: 11px;
+  border-radius: var(--form-radius);
+  font-size: 1rem;
+  font-family: inherit;
+  cursor: pointer;
+  transition: background 0.15s;
+}
+
+.btn-primary {
+  border: none;
+  background: var(--form-primary);
+  color: #fff;
+}
+
+.btn-primary:hover {
+  background: var(--form-primary-hover);
+}
+
+.btn-secondary {
+  border: 1px solid var(--form-primary);
+  background: transparent;
+  color: var(--form-primary);
+}
+
+.btn-secondary:hover {
+  background: rgba(21, 101, 192, 0.06);
+}
+
+/* Form-level error, e.g. from the server. */
+.form-alert {
+  margin: 0;
+  padding: 10px 12px;
+  border-radius: var(--form-radius);
+  background: rgba(198, 40, 40, 0.08);
+  color: var(--form-error);
+  font-size: 0.9rem;
+}
+
+.btn:disabled {
+  opacity: 0.6;
+  cursor: default;
+}
+
+/* Link to switch between login and signup. */
+.form-switch {
+  margin: 4px 0 0;
+  text-align: center;
+  color: var(--form-muted);
+  font-size: 0.9rem;
+}
+
+.form-switch a {
+  color: var(--form-primary);
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.form-switch a:hover {
+  text-decoration: underline;
+}
