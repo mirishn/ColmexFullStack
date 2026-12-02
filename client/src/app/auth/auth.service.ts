@@ -51,6 +51,11 @@ export class AuthService {
     );
   }
 
+  // Forget the user locally (used when the server says the session is no longer valid).
+  clearUser(): void {
+    this.currUser.set(null);
+  }
+
   // POST /api/auth/logout. Clears the cookie on the server and the user here. 
   logout(): Observable<void> {
     return this.http.post<void>('/api/auth/logout', null).pipe(
