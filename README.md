@@ -83,5 +83,15 @@ To start over with an empty database, stop the API and delete `server/colmex.db*
 | POST   | `/api/auth/logout`   | –                                             | 204                               |
 
 The auth token (JWT) is returned in an HttpOnly cookie; responses never include the password hash.
+## HTTP vs HTTPS
+
+In development it runs over HTTP on localhost. In production, HTTPS is enforced
+(`UseHttpsRedirection` + `UseHsts`) and the auth cookie is HTTPS-only (`Secure`).
+
+To try HTTPS locally: `dotnet dev-certs https --trust`, then
+`dotnet run --project server --launch-profile https` (https://localhost:7118).
+
+## Security notes
+
 Passwords are hashed with ASP.NET Core Identity's `PasswordHasher`. Emails are stored lowercase with
 a unique index, so uniqueness is case-insensitive.
